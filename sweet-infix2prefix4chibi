@@ -1,0 +1,5 @@
+#!/bin/bash
+# The parser of Scheme+ for Chibi : sweet-infix2prefix4chibi [--verbose] program-sweet+.scm > program.scm
+# It runs sweet-infix2prefix4chibi.scm with the memory image lib/parser.img made by make
+D=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+IMAGE=parser exec "$D/tools/run-program.sh" "$D/sweet-infix2prefix4chibi.scm" "$@"

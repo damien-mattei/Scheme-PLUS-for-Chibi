@@ -1,0 +1,5 @@
+#!/bin/bash
+# The parser of Scheme+ for Chibi : curly-infix2prefix4chibi [--verbose] program+.scm > program.scm
+# It runs curly-infix2prefix4chibi.scm with the memory image lib/parser.img made by make
+D=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+IMAGE=parser exec "$D/tools/run-program.sh" "$D/curly-infix2prefix4chibi.scm" "$@"
