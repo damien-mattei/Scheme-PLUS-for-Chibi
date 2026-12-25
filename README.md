@@ -238,7 +238,7 @@ SRFI 25) , <b>make sssdyna</b>.</li>
 brackets of the matrices overloaded in the library and used by the program) and the type annotation : the network is a
 record built by a procedure with named arguments (<code>(make-ReseauRetroPropagation 'nc #(1 2 1) 'nbiter 5000
 ...)</code>) , its methods are procedures , with a fixed seed (SRFI 27) : the results are the same at each run.
-<b>make retro</b> (about 9 minutes : the network SINE learns in 522 s).</li>
+<b>make retro</b> (about 9 minutes : the network SINE learns in 523 s).</li>
 <li><a href="examples/benchmarks">benchmarks/</a> : the benchmarks of Scheme+ , <b>./run-benchmarks.sh</b> (see
 <a href="#type-annotation">The type annotation</a>).</li>
 </ul>
