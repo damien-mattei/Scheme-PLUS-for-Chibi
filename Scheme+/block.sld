@@ -65,8 +65,8 @@
 ;; $2 = 10
 (define-syntax $+>
   (syntax-rules ()
-    ((_ ev)  (let () ev)) ;;  there can be a <+ in it expanding with a 'define'
-    ((_ ev ...) (let () ev ...))))
+    ((_ ev)  (scoped ev)) ;;  there can be a <+ in it expanding with a 'define' (scoped : (let () ev) only then , chibi-compat.sld)
+    ((_ ev ...) (scoped ev ...))))
 
 (define-syntax begin-def
   (syntax-rules ()

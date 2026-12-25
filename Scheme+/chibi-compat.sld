@@ -84,7 +84,7 @@
 ;; ---------- forms with internal definitions in their bodies
 
 ;; (scoped form ...) : a body , whose forms may be definitions : (let () form ...) , that makes a closure at each run in Chibi : when no
-;; form can be a definition (a constant , a variable , a call , a special form of R7RS) , (begin form ...)
+;; form can be a definition (a constant , a variable , a call , a special form of R7RS , $+> or condx of Scheme+) , (begin form ...)
 (define-syntax scoped
   (lambda (form use-env mac-env)
     (define (rename name) (make-syntactic-closure mac-env '() name))
@@ -93,7 +93,7 @@
 	  (pair? (car x))
 	  (and (identifier? (car x))
 	       (or (and (eq? (identifier->symbol (car x)) 'begin) (list? x) (every expression? (cdr x)))
-		   (memq (identifier->symbol (car x)) '(quote set! if let let* letrec letrec* lambda λ cond case when unless and or do $bracket-apply$))
+		   (memq (identifier->symbol (car x)) '(quote set! if let let* letrec letrec* lambda λ cond case when unless and or do $bracket-apply$ $+> condx))
 		   (and (memq (identifier->symbol (car x)) '(:= <-)) (list? x) (= (length x) 3)) ; with several targets it defines a variable
 		   (and (symbol? (car x)) (not (eq? (binding-kind use-env (car x)) 'macro)))))))
     (if (and (pair? (cdr form)) (every expression? (cdr form)))
